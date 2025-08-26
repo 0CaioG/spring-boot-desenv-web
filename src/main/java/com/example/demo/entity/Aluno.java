@@ -18,6 +18,17 @@ public class Aluno {
     private String email;
     private String senha;
 
+    public Aluno() {
+    }
+
+    public Aluno(long id, String nome, Date dataNasc, String email, String senha) {
+        this.id = id;
+        this.nome = nome;
+        this.dataNasc = dataNasc;
+        this.email = email;
+        this.senha = senha;
+    }
+
     public void setId(long id) {
         this.id = id;
     }
