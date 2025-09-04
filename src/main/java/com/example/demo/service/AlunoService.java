@@ -14,24 +14,24 @@ public class AlunoService {
     @Autowired
     private AlunoRepository alunorepository;
 
-    private List<Aluno> buscaTodosAlunos(){
+    public List<Aluno> buscaTodosAlunos(){
         return alunorepository.findAll();
     }
 
     // Optional indica que o retorno pode ser nulo, pois o id pode não existir
-    private Optional<Aluno> encontrarAlunoPorId(Long id){
+    public Optional<Aluno> encontrarAlunoPorId(Long id){
         return  alunorepository.findById(id);
     }
 
-    private Aluno criarAluno(Aluno aluno){
+    public Aluno criarAluno(Aluno aluno){
         return alunorepository.save(aluno);
     }
 
-    private void deletarAluno(Long id){
+    public void deletarAluno(Long id){
         alunorepository.deleteById(id);
     }
 
-    private Aluno atualizarAluno( Long id, Aluno alunoAtualizado){
+    public Aluno atualizarAluno( Long id, Aluno alunoAtualizado){
         return alunorepository.findById(id)
                 .map(aluno -> {
                     aluno.setNome(alunoAtualizado.getNome());
