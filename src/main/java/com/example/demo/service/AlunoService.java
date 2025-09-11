@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.AlunoDTO;
 import com.example.demo.entity.Aluno;
 import com.example.demo.repository.AlunoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,31 +15,45 @@ public class AlunoService {
     @Autowired
     private AlunoRepository alunorepository;
 
-    public List<Aluno> buscaTodosAlunos(){
-        return alunorepository.findAll();
+    //TODO: analisar a implementação do DTO
+    public List<AlunoDTO> buscaTodosAlunos(){
+        return alunorepository.findAll()
+                .stream()
+                .map(this::toDTO)
+                .toList();
     }
 
     // Optional indica que o retorno pode ser nulo, pois o id pode não existir
-    public Optional<Aluno> encontrarAlunoPorId(Long id){
-        return  alunorepository.findById(id);
+
+    //TODO: analisar a implementação do DTO
+    public Optional<AlunoDTO> encontrarAlunoPorId(Long id){
+        return  alunorepository.findById(id)
+                .map(this::toDTO);
     }
 
-    public Aluno criarAluno(Aluno aluno){
-        return alunorepository.save(aluno);
+    public AlunoDTO criarAluno(Aluno aluno){
+        Aluno alunoSalvo = alunorepository.save(aluno);
+        return toDTO(alunoSalvo);
     }
 
     public void deletarAluno(Long id){
         alunorepository.deleteById(id);
     }
 
-    public Aluno atualizarAluno( Long id, Aluno alunoAtualizado){
+    public AlunoDTO atualizarAluno( Long id, Aluno alunoAtualizado){
         return alunorepository.findById(id)
                 .map(aluno -> {
                     aluno.setNome(alunoAtualizado.getNome());
                     aluno.setDataNasc(alunoAtualizado.getDataNasc());
                     aluno.setEmail(alunoAtualizado.getEmail());
                     aluno.setSenha(alunoAtualizado.getSenha());
-                    return alunorepository.save(aluno);
+
+                    Aluno alunoSalvo = alunorepository.save(aluno);
+                    return toDTO(alunoSalvo);
                 }).orElseThrow(() -> new RuntimeException("Aluno não existe"));
+    }
+
+    private AlunoDTO toDTO(Aluno aluno){
+        return new AlunoDTO(aluno.getId(), aluno.getNome(), aluno.getEmail());
     }
 }
