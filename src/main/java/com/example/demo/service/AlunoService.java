@@ -15,7 +15,6 @@ public class AlunoService {
     @Autowired
     private AlunoRepository alunorepository;
 
-    //TODO: analisar a implementação do DTO
     public List<AlunoDTO> buscaTodosAlunos(){
         return alunorepository.findAll()
                 .stream()
@@ -24,8 +23,6 @@ public class AlunoService {
     }
 
     // Optional indica que o retorno pode ser nulo, pois o id pode não existir
-
-    //TODO: analisar a implementação do DTO
     public Optional<AlunoDTO> encontrarAlunoPorId(Long id){
         return  alunorepository.findById(id)
                 .map(this::toDTO);
